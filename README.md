@@ -1,74 +1,61 @@
-# Projeto Acadêmico - Palco Aberto
+# Palco Aberto
 
-Sistema web para divulgar a programação de apresentações culturais de um evento noturno.
+A college project for nights with several live acts. The audience can see who is on stage now, who plays next and when. "Palco Aberto" is Portuguese for "open stage", and the site itself is in Portuguese.
 
-## Objetivo
+![An event page: Banda Horizonte is on stage now, Maria Santos is next, and the full schedule is below](docs/event.png)
 
-Permitir que o público consulte eventos, horários e participantes, que artistas mantenham o próprio perfil e que a administração gerencie eventos, programação e usuários.
+## Who can do what
 
-## Funcionalidades
+Anyone can browse events, schedules and artists without an account. The rest depends on the type of account:
 
-- Página de cada evento com a programação ordenada por horário e destaque da apresentação atual e da próxima.
-- Página de cada participante com dados, redes sociais e apresentações.
-- Cadastro e login com JWT e senhas protegidas por bcrypt.
-- Papéis de acesso: padrão (navega e cria o próprio perfil de artista), participante (edita o perfil e acompanha as suas apresentações) e administrador (gerencia o sistema).
-- Área administrativa para cadastrar, editar e excluir eventos, participantes e apresentações, além de gerenciar os usuários.
+| Account | What it can do |
+| --- | --- |
+| Default | Create an artist profile, which turns the account into a participant |
+| Participant | Edit their own profile and see when they perform |
+| Administrator | Manage events, artists, performances and the other accounts |
 
-## Tecnologias
+Everyone who signs up starts with a default account. Artists and events that still have performances can't be deleted.
 
-Node.js, Express, SQLite (better-sqlite3), EJS, Bootstrap 5, Bootstrap Icons, jsonwebtoken e bcryptjs.
+## How it works
 
-## Estrutura
+The server compares its clock with the schedule each time someone opens an event, and builds the page with the current act and the next one already marked.
 
-```text
-app.js         configuração do Express
-database/      conexão, criação das tabelas e seed
-middlewares/   autenticação e controle de acesso
-models/        consultas ao banco
-lib/           validação, formatação e regras da programação
-routes/        rotas públicas, da conta e administrativas
-views/         páginas EJS
-public/        JavaScript do navegador
-```
+Passwords are stored as bcrypt hashes. After signing in, the browser keeps a signed token in a cookie that page scripts can't read, and it expires after 8 hours. The account type is read from the database on every request, so a change made by the administrator takes effect right away.
 
-## Pré-requisitos
+## Limits
 
-Node.js 20 ou superior e npm.
+- An open page doesn't update by itself. Reload it to see the current act.
+- Two acts can be booked on the same stage at the same time, and the site doesn't warn about it.
+- There is no way to recover a forgotten password.
+- Events can't run past midnight, because an act has to end on the day it starts.
 
-## Instalação e execução
+## Tech stack
+
+- [Express](https://expressjs.com) 5 with [EJS](https://ejs.co) templates, so the pages are built on the server
+- SQLite through [better-sqlite3](https://github.com/WiseLibs/better-sqlite3), which keeps all the data in one file
+- [Bootstrap](https://getbootstrap.com) 5, served by the app itself
+
+## Running it
+
+You need [Node.js](https://nodejs.org) 20 or newer.
 
 ```bash
+git clone https://github.com/GeisielMelo/palco-aberto.git
+cd palco-aberto
 npm install
-npm run seed
 npm start
 ```
 
-Acesse `http://localhost:3000`. As variáveis `PORT` e `JWT_SECRET` são opcionais.
+The site opens at <http://localhost:3000>. Set `PORT` to use another port.
 
-## Banco de dados
+It comes with two events, four artists and three accounts, all made up:
 
-O arquivo `database.sqlite` e as tabelas `events`, `participants`, `performances` e `users` são criados automaticamente na primeira execução. O comando `npm run seed` apaga os dados atuais e insere os dados de demonstração.
-
-## Dados de demonstração
-
-Dois eventos (Noite Cultural e Sarau da Primavera), quatro participantes, seis apresentações e as contas abaixo.
-
-| Papel | E-mail | Senha |
+| Account | Email | Password |
 | --- | --- | --- |
-| Administrador | admin@palcoaberto.local | admin |
-| Participante | joao@palcoaberto.local | joao |
-| Padrão | carla@palcoaberto.local | carla |
+| Administrator | `admin@palcoaberto.local` | `admin` |
+| Participant | `joao@palcoaberto.local` | `joao` |
+| Default | `carla@palcoaberto.local` | `carla` |
 
-## Rotas principais
+The sample events are from September and October 2026. To see an act marked as current, sign in as the administrator, move an event to today and give one of its acts the current time.
 
-| Rotas | Acesso |
-| --- | --- |
-| `/`, `/eventos/:id`, `/participantes`, `/participantes/:id`, `/entrar`, `/cadastro` | Público |
-| `/conta`, `/conta/perfil` | Usuário logado |
-| `/admin`, `/admin/eventos`, `/admin/participantes`, `/admin/apresentacoes`, `/admin/usuarios` | Administrador |
-
-## Limitações
-
-- Não há recuperação de senha.
-- O destaque da apresentação atual usa o horário do servidor e só muda quando a página é recarregada.
-- Não há verificação de conflito de horário entre apresentações do mesmo palco.
+`npm run seed` deletes everything in the database and puts the sample data back.
