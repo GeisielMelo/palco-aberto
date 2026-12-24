@@ -1,8 +1,19 @@
-# Palco Aberto
+<p align="center">
+  <img alt="" src="docs/icon.svg" width="56" />
+</p>
+<h1 align="center">Palco Aberto</h1>
+<p align="center">
+  See who is on stage now, who plays next and when, on nights with several live acts.
+</p>
+<p align="center">
+  <a href="https://geisiel.com"><b>Portfolio</b></a>
+</p>
 
-A college project for nights with several live acts. The audience can see who is on stage now, who plays next and when. "Palco Aberto" is Portuguese for "open stage", and the site itself is in Portuguese.
+<p align="center">
+  <img alt="An event page: Banda Horizonte is on stage now, Maria Santos is next, and the full schedule is below" src="docs/event.png" width="720" />
+</p>
 
-![An event page: Banda Horizonte is on stage now, Maria Santos is next, and the full schedule is below](docs/event.png)
+This is a college project. "Palco Aberto" is Portuguese for "open stage", and the site itself is in Portuguese.
 
 ## Who can do what
 
