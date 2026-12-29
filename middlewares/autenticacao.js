@@ -1,9 +1,10 @@
+const { randomBytes } = require('node:crypto');
 const jwt = require('jsonwebtoken');
 const usuarios = require('../models/users');
 const { PAPEIS } = require('../lib/papeis');
 
 const NOME_COOKIE = 'palco_token';
-const SEGREDO = process.env.JWT_SECRET || 'palco-aberto-segredo-local';
+const SEGREDO = process.env.JWT_SECRET || randomBytes(32).toString('hex');
 const DURACAO_HORAS = 8;
 
 function iniciarSessao(res, usuario) {

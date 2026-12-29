@@ -48,7 +48,7 @@ Passwords are stored as bcrypt hashes. After signing in, the browser keeps a sig
 
 ## Running it
 
-You need [Node.js](https://nodejs.org) 20 or newer.
+You need [Node.js](https://nodejs.org) 22.9 or newer.
 
 ```bash
 git clone https://github.com/GeisielMelo/palco-aberto.git
@@ -57,7 +57,7 @@ npm install
 npm start
 ```
 
-The site opens at <http://localhost:3000>. Set `PORT` to use another port.
+The site opens at <http://localhost:3000>. Restarting it signs everyone out. To avoid that, copy `.env.example` to `.env` and set `JWT_SECRET`. You can also change the port there.
 
 It comes with two events, four artists and three accounts, all made up:
 
